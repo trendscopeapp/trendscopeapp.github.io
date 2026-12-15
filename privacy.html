@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trendscope privacy policy and terms</title>
-<meta name="description" content="How Trendscope uses YouTube, Twitch and Kick data, what it stores, for how long, and how to remove it.">
+<meta name="description" content="How Trendscope uses YouTube, Twitch and Kick data and Google user data, what it stores, for how long, and how to remove it.">
 <meta name="theme-color" content="#07080a">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
@@ -28,7 +28,7 @@
 <p class="muted">Last updated 15 December 2026 · <a href="#privacy">Privacy policy</a> · <a href="#terms">Terms of use</a></p>
 
 <h2 id="privacy">Privacy policy</h2>
-<p>Trendscope is a free Windows app that shows what is trending on YouTube, Twitch and Kick. It is run by an independent developer. This page explains what data it uses and how.</p>
+<p>Trendscope is a free Windows app that shows what is trending on YouTube, Twitch and Kick. It is run by an independent developer. This page explains what data it uses and how. It applies to the Trendscope app and to this website.</p>
 
 <h2>YouTube API Services</h2>
 <p>Trendscope uses the <strong>YouTube API Services</strong> to show public trending videos and channel statistics. By using Trendscope you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
@@ -36,8 +36,21 @@
   <li><strong>Public data:</strong> titles, thumbnails, view, like and comment counts of public videos, and public channel details (name, picture, subscriber count, country). It comes from official API endpoints and the public channel upload feeds YouTube publishes. Trendscope never scrapes web pages.</li>
   <li><strong>Your own channel (optional):</strong> if you choose "Connect YouTube Analytics" on the Performance page, Trendscope asks Google for read-only access to your channel's statistics and analytics. It never uploads, edits, comments, likes or deletes anything.</li>
   <li><strong>How long:</strong> statistics of channels and videos you don't own are deleted or refreshed within 30 days. Trend data that stops being useful is removed sooner, usually within a few days.</li>
-  <li><strong>Revoking access:</strong> you can disconnect Trendscope at any time on the Performance page, or from your Google account at <a href="https://security.google.com/settings/security/permissions">security.google.com/settings/security/permissions</a>. Your stored sign-in token is then deleted.</li>
+  <li><strong>Revoking access:</strong> you can disconnect Trendscope at any time on the Performance page, or from your Google account at <a href="https://security.google.com/settings/security/permissions">security.google.com/settings/security/permissions</a>. Your stored sign-in token is then deleted. Details are in <a href="#google-user-data">Google user data</a> below.</li>
 </ul>
+
+<h2 id="google-user-data">Google user data (Connect YouTube Analytics)</h2>
+<p>Linking Google is optional and only happens when you click <strong>Connect YouTube Analytics</strong> on the app's Performance page and approve it on Google's own sign-in page. Trendscope never sees your Google password.</p>
+<ul>
+  <li><strong>Permissions asked for:</strong> <code>youtube.readonly</code> ("See your YouTube account") and <code>yt-analytics.readonly</code> ("View YouTube Analytics reports for your YouTube content"). Both are read-only. Trendscope asks for nothing else: not Gmail, Drive, contacts or any write access.</li>
+  <li><strong>What is accessed:</strong> with <code>youtube.readonly</code>, only the ID, name and handle of the YouTube channel you signed in with, so your numbers are attached to the right channel. With <code>yt-analytics.readonly</code>, your channel's and videos' analytics: views, watch time, average view duration, average percentage viewed, the audience retention curve, likes, dislikes, comments, shares and subscribers gained or lost.</li>
+  <li><strong>How it is used:</strong> only to show you your own channel's statistics on your Performance page. Nobody else who uses Trendscope can see them, including other people on the same app. The data is not used for advertising, is not used to train AI or machine-learning models, and is not used to decide anything about you.</li>
+  <li><strong>How it is stored:</strong> the Google sign-in tokens are stored encrypted in the vault of Trendscope's private Supabase database (United States) and are never saved on your PC. The analytics numbers are stored in the same database behind row-level security, so only your own account can read them. All traffic uses HTTPS.</li>
+  <li><strong>Sharing:</strong> Google user data is never sold, rented or shared with anyone, and never transferred to third parties, except Supabase, which hosts the database on Trendscope's behalf.</li>
+  <li><strong>How long it is kept:</strong> per-video analytics are replaced by the latest numbers at every refresh (every few hours). Your channel history, used for the growth charts, is kept only while the channel stays connected. When you disconnect, the tokens and every stored analytics number for that channel are deleted at once.</li>
+  <li><strong>How to disconnect:</strong> on the Performance page click <strong>Unlink</strong> under YouTube, or remove Trendscope at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>. You can also ask for your whole account to be deleted (see Contact).</li>
+</ul>
+<p><strong>Limited Use:</strong> Trendscope's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
 <h2>Twitch and Kick</h2>
 <p>Trendscope reads public live streams, clips and videos from the official Twitch and Kick APIs. It does not sign in to your Twitch or Kick account and does not read chat.</p>
@@ -59,14 +72,17 @@
   <li>Accounts that misuse the app can be removed.</li>
 </ul>
 
-<h2>Contact</h2>
-<p>Questions or deletion requests: use Feedback inside the app or the Trendscope Discord linked from the app.</p>
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the new version is posted on this page with a new "Last updated" date. Any change in how Google user data is used is shown in the app before it applies.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Questions or deletion requests: use Feedback inside the app, the Trendscope Discord linked from the app, or the developer email shown on Google's sign-in page when you connect YouTube Analytics. Deletion requests are completed within 30 days.</p>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="brand" href="index.html"><img src="assets/icon-64.png" alt="" width="26" height="26"><span>Trendscope</span></a>
-    <p class="muted">Free trend radar for Windows.</p>
+    <p class="muted">Free trend radar for Windows. <a href="index.html">Home</a> · <a href="privacy.html">Privacy and terms</a></p>
   </div>
 </footer>
 </body>
